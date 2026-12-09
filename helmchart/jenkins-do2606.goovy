@@ -8,13 +8,13 @@ pipeline {
         CLUSTER_NAME   = 'do2606' // Cần thay bằng tên Cluster thật của bạn
         
         // --- Thông tin Image ---
-        IMAGE_NAME     = 'do2606/tvtien'
+        IMAGE_NAME     = 'do2606/tdmanh'
         IMAGE_TAG      = "youtube.v1.0.${env.BUILD_NUMBER}"
         ECR_URL        = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
         FULL_IMAGE     = "${ECR_URL}/${IMAGE_NAME}:${IMAGE_TAG}"
         
         // --- Cấu hình K8s ---
-        NAMESPACE      = "tvtien-ns"
+        NAMESPACE      = "tdmanh-ns"
         HELM_PATH      = "./helmchart"
         VALUES_FILE    = "${HELM_PATH}/values-do2606.yaml"
     }
@@ -22,7 +22,7 @@ pipeline {
     stages {
         stage('🚀 Checkout Code') {
             steps {
-                git url: 'https://github.com/trantiendt9/vue-nodejs-youtube-clone.git',
+                git url: 'https://github.com/manhtk/vue-nodejs-youtube-clone.git',
                     branch: 'master',
                     credentialsId: 'github-to-jenkins'
             }
@@ -31,7 +31,7 @@ pipeline {
             steps {
                 sh '''
                     echo "NODE_ENV=production" > .env.production.local
-                    echo "VUE_APP_URL=https://tvtien-cicd-youtube.do2606.click" >> .env.production.local
+                    echo "VUE_APP_URL=https://tdmanh-cicd-youtube.do2606.click" >> .env.production.local
                     echo "VUE_APP_TITLE=My App Production" >> .env.production.local
                 '''
             }
